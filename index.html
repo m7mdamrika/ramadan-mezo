@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان | ولاية البيض</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Cairo',sans-serif;
+background:url('https://img.pikbest.com/wp/202345/islamic-mosque-in-the-dark-evening-background-tradition_9586498.jpg!bw700') center/cover no-repeat fixed;
+color:white;
+}
+
+.overlay{
+background:rgba(0,0,0,0.78);
+min-height:100vh;
+padding-bottom:50px;
+}
+
+header{
+text-align:center;
+padding-top:40px;
+}
+
+header h1{
+color:#FFD700;
+font-size:38px;
+margin:0;
+}
+
+#mainCountdown{
+font-size:32px;
+margin-top:10px;
+color:#FFD700;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:70px;
+}
+
+.card{
+width:240px;
+height:230px;
+background:rgba(20,20,30,0.95);
+border-radius:22px;
+text-align:center;
+padding:20px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 25px rgba(0,0,0,0.9);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(255,215,0,0.6);
+}
+
+.card .icon{
+font-size:65px;
+margin-top:25px;
+}
+
+.card p{
+margin-top:25px;
+font-size:22px;
+}
+
+.section{
+display:none;
+width:85%;
+margin:40px auto;
+background:rgba(10,10,20,0.96);
+padding:35px;
+border-radius:22px;
+}
+
+.prayer-item{
+display:flex;
+justify-content:space-between;
+border:1px solid #333;
+padding:14px;
+margin:14px 0;
+border-radius:14px;
+background:#111;
+font-size:19px;
+}
+
+.close-btn{
+background:#FFD700;
+border:none;
+padding:8px 18px;
+border-radius:12px;
+cursor:pointer;
+margin-bottom:25px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<header>
+<h1>الأذان القادم: <span id="nextPrayerName">--</span></h1>
+<div id="mainCountdown">00:00:00</div>
+</header>
+
+<div class="cards">
+<div class="card" onclick="openSection('dua')">
+<div class="icon">🤲</div>
+<p>دعاء</p>
+</div>
+
+<div class="card" onclick="openSection('prayers')">
+<div class="icon">🕌</div>
+<p>مواقيت الصلاة</p>
+</div>
+
+<div class="card" onclick="openSection('azkar')">
+<div class="icon">📿</div>
+<p>أذكار</p>
+</div>
+
+<div class="card" onclick="openSection('holidays')">
+<div class="icon">🌙</div>
+<p>أعياد إسلامية</p>
+</div>
+</div>
+
+<div id="dua" class="section"></div>
+<div id="prayers" class="section"></div>
+<div id="azkar" class="section"></div>
+<div id="holidays" class="section"></div>
+
+</div>
+
+<script>
+
+const prayersTimes = {
+"الفجر":"05:30",
+"الظهر":"12:45",
+"العصر":"16:15",
+"المغرب":"18:50",
+"العشاء":"20:15"
+};
+
+const duas=[
+"اللهم إنك عفو تحب العفو فاعفُ عني",
+"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة",
+"اللهم اغفر لي ولوالدي",
+"اللهم ارزقني راحة البال",
+"اللهم ثبت قلبي على دينك",
+"اللهم إني أسألك الجنة",
+"اللهم اشف مرضانا وارحم موتانا",
+"اللهم اجعل القرآن ربيع قلبي"
+];
+
+const azkar=[
+"سبحان الله",
+"الحمد لله",
+"الله أكبر",
+"لا إله إلا الله",
+"أستغفر الله العظيم",
+"لا حول ولا قوة إلا بالله",
+"اللهم صل وسلم على نبينا محمد",
+"سبحان الله وبحمده سبحان الله العظيم"
+];
+
+const holidays=[
+"رمضان 2026 - 17 فبراير",
+"عيد الفطر - 19 مارس",
+"عيد الأضحى - 26 مايو",
+"المولد النبوي - 15 سبتمبر"
+];
+
+function openSection(id){
+document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+let box=document.getElementById(id);
+box.style.display='block';
+
+if(id==='dua'){
+box.innerHTML=`<button class='close-btn' onclick='closeSection(this)'>إغلاق</button>
+<h2>دعاء اليوم</h2>
+<p>${duas[Math.floor(Math.random()*duas.length)]}</p>`;
+}
+
+if(id==='azkar'){
+box.innerHTML=`<button class='close-btn' onclick='closeSection(this)'>إغلاق</button>
+<h2>ذكر اليوم</h2>
+<p>${azkar[Math.floor(Math.random()*azkar.length)]}</p>`;
+}
+
+if(id==='holidays'){
+box.innerHTML=`<button class='close-btn' onclick='closeSection(this)'>إغلاق</button>
+<h2>الأعياد الإسلامية</h2>
+${holidays.map(h=>`<p>${h}</p>`).join('')}`;
+}
+
+if(id==='prayers'){
+let html=`<button class='close-btn' onclick='closeSection(this)'>إغلاق</button>
+<h2>مواقيت الصلاة</h2>`;
+for(let name in prayersTimes){
+html+=`<div class='prayer-item'>
+<span>${name}</span>
+<span id='count-${name}'></span>
+</div>`;
+}
+box.innerHTML=html;
+updateAllPrayerCountdowns();
+}
+}
+
+function closeSection(btn){
+btn.parentElement.style.display='none';
+}
+
+function getNextPrayer(){
+const now=new Date();
+for(let name in prayersTimes){
+let [h,m]=prayersTimes[name].split(':');
+let prayer=new Date();
+prayer.setHours(h,m,0);
+if(prayer>now){return {name, time:prayer};}
+}
+let [h,m]=prayersTimes['الفجر'].split(':');
+let prayer=new Date();
+prayer.setDate(now.getDate()+1);
+prayer.setHours(h,m,0);
+return {name:'الفجر', time:prayer};
+}
+
+function updateMainCountdown(){
+const now=new Date();
+let next=getNextPrayer();
+let diff=next.time-now;
+let h=Math.floor(diff/3600000);
+let m=Math.floor((diff%3600000)/60000);
+let s=Math.floor((diff%60000)/1000);
+document.getElementById('nextPrayerName').innerText=next.name;
+document.getElementById('mainCountdown').innerText=`${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+
+function updateAllPrayerCountdowns(){
+const now=new Date();
+for(let name in prayersTimes){
+let [h,m]=prayersTimes[name].split(':');
+let prayer=new Date();
+prayer.setHours(h,m,0);
+if(prayer<now){prayer.setDate(prayer.getDate()+1);}
+let diff=prayer-now;
+let hh=Math.floor(diff/3600000);
+let mm=Math.floor((diff%3600000)/60000);
+let ss=Math.floor((diff%60000)/1000);
+let el=document.getElementById('count-'+name);
+if(el){
+el.innerText=`${hh.toString().padStart(2,'0')}:${mm.toString().padStart(2,'0')}:${ss.toString().padStart(2,'0')}`;
+}
+}
+}
+
+setInterval(()=>{
+updateMainCountdown();
+updateAllPrayerCountdowns();
+},1000);
+
+updateMainCountdown();
+
+</script>
+
+</body>
+</html>
